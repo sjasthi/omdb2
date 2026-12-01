@@ -1,12 +1,14 @@
 # Final static-analysis and functional-test report
 
+The [December 1 verification](verification-20261201.md) is the latest installed-application report: **1,203 regression checks**, **161 installed-site HTTP checks**, **19 live-provider checks** and **22 browser observations**, all passing. It includes the catalog assistant, 126 maintained PHP syntax checks, three shared JavaScript syntax checks, representative phone/tablet/desktop layouts and preservation of all 24 live database tables. Earlier evidence below retains its original date and scope.
+
 The [November 24 presentation-readiness check](presentation-readiness-20261124.md) reran all **1,141 regression checks** and added **130 installed-site HTTP observations** against the full catalog. All passed. It also verified both login roles, themes, responsive layouts, served-source parity, launchers and preservation of all 23 database tables. This is a new readiness check of the existing installation; the November 9 independent fresh-install evidence below retains its original scope.
 
 The [November 17 full-catalog restoration](full-catalog-restoration.md) preserves all 23 original database tables and verifies the current code with **1,141 functional checks**, including four installation-session checks and two missing-poster checks added after the original 1,135-check suite. Historical results below retain their original scope.
 
 The [November 17 presentation rehearsal](presentation/verification.md) reran the complete functional suite after the small presentation/UI additions. The Week 10 installation results below retain their original date and scope.
 
-Verification date: **November 9, 2026**. Application source: fresh GitHub clone at `240e3f64305706546160abc01711721b0b9552b8`, independent of the previously deployed app. Environment and install observations are recorded in [fresh-installation.md](fresh-installation.md). This is the current report; weekly reports retain their original dates/results as historical evidence.
+Verification date: **November 9, 2026**. Application source: fresh GitHub clone at `240e3f64305706546160abc01711721b0b9552b8`, independent of the previously deployed app. Environment and install observations are recorded in [fresh-installation.md](fresh-installation.md). This section records the independent fresh installation; later installed-site checks are linked above.
 
 ## Results
 

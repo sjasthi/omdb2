@@ -4,7 +4,7 @@ OMDB2 is a PHP/MySQL catalog for movies, people, songs, and their credits. Visit
 
 This repository contains the application, an empty schema, fictional sample data, installation instructions, screenshots, and reproducible tests. Start here for a new installation; an old developer database or password is not required.
 
-**Online-assistant verification: December 1, 2026.** All **1,203 regression checks** and **19 live-provider HTTP checks** passed. Existing catalog records/accounts were preserved. [Current evidence](docs/online-catalog-results.json).
+**Current verification: December 1, 2026.** All **1,203 regression checks**, **161 installed-site HTTP checks**, **19 live-provider checks**, and **22 browser observations** passed. Both login roles, admin-only writes, CSV/online imports, searches, dark mode and desktop/tablet/phone layouts were checked. All 24 live database tables remained unchanged during verification. [Results and screenshots](docs/verification-20261201.md).
 
 **Prior baseline verification: November 24, 2026.** The application before the online assistant passed **1,141 regression checks** and **130 additional installed-site HTTP checks**. Both existing login roles, search, dark mode and representative phone/tablet/desktop layouts were checked. The complete 23-table local catalog remained unchanged. See the [presentation-readiness report](docs/presentation-readiness-20261124.md) for scope and expected/actual evidence.
 
@@ -20,6 +20,8 @@ Choose **Dark mode** beside the account badge to switch themes. OMDB follows the
 
 The original local catalog was restored with the current code on November 17, 2026: **3,997 movies, 15 people, 3 songs and 4 accounts**. See the [catalog-restoration verification](docs/full-catalog-restoration.md). Existing database data and local credentials remain private, outside the source package. Separate installations now use separate login cookies.
 
+The December 1 assistant demonstration added **Interstellar**, its director/cast, **Steven Spielberg**, and a live **Imagine** recording with John Lennon. The local catalog now has **3,998 movies, 28 people, 4 songs and 4 accounts**. Repeating the Interstellar import reused the same record. These are local demonstration records, not bundled seed data.
+
 The restored full catalog and the optional three-movie fictional sample catalog are separate installations. A fresh GitHub install does not include the private 3,997-movie database or its accounts. Create your own logins using the steps below. Do not import the empty schema over an existing catalog; follow [the backup and upgrade guide](docs/deployment.md#updating-an-existing-installation).
 
 ## Online catalog assistant
@@ -27,6 +29,15 @@ The restored full catalog and the optional three-movie fictional sample catalog 
 Sign in and choose **Discover** to search Wikidata for movies/people or MusicBrainz for songs. No API credentials are needed. Results show the source, date and artist/description; **Preview** reloads a canonical source record. Members can search/preview, while **Import into OMDB** is available only to administrators and requires POST plus a CSRF token.
 
 The assistant imports reviewed titles, movie years and available movie metadata, with optional directors/cast or recording performers. It records external IDs and source links, prevents repeated imports of the same source ID, and keeps existing local fields intact. Song lyrics, audio and poster images are not downloaded. This is provider-backed lookup rather than generative AI; no provider can guarantee every requested title or credit. [Usage, privacy, limitations and implementation](docs/online-catalog.md).
+
+Try these examples after installing the source-tracking update:
+
+1. **Discover → Movies**: search **Interstellar**, preview its 2014 record, and import it with credits as an administrator. New records receive available genre, country, language and runtime; existing local fields are preserved.
+2. **Discover → People**: search **Steven Spielberg**, verify the source, then import his name.
+3. **Discover → Songs**: search **Imagine** with artist **John Lennon**. Review the recording/version and performer before importing; release dates can differ between recordings.
+4. **Search**: combine cast member **Matthew McConaughey** with director **Christopher Nolan**. After importing Interstellar with credits, it should match. Repeat the same source import to confirm the existing local ID is reused.
+
+Members can follow the search/preview steps; only administrators see import controls. An internet connection is needed for source lookups. If a provider is busy, retry later; local browsing and previously imported records remain available.
 
 Existing installations must back up their database and apply the additive `008_online_catalog` migration using a database migration account:
 
@@ -148,8 +159,8 @@ Use **Admin → Create user account** to create a member. Account creation alway
 | Role | Functions |
 |---|---|
 | Guest | Browse/view/search the public catalog |
-| `USER` / Member | Public features, signed-in reports and member games; catalog is read-only |
-| `ADMIN` | Create/edit/delete records, manage relationships, CSV imports, posters, puzzle data, and USER accounts |
+| `USER` / Member | Public features, signed-in reports and games, plus Discover search/preview; catalog is read-only |
+| `ADMIN` | Create/edit/delete records, manage relationships, CSV and reviewed online imports, posters, puzzle data, and USER accounts |
 | `SUPER-ADMIN` | Same management policy as ADMIN; no separate promotion screen |
 
 Administrative endpoints enforce login, role, method and CSRF protection when opened directly, too.
@@ -158,7 +169,7 @@ Administrative endpoints enforce login, role, method and CSRF protection when op
 
 An empty catalog is expected. To reproduce the screenshots, import [movies.csv](examples/movies.csv), [people.csv](examples/people.csv), and [songs.csv](examples/songs.csv) through **Admin → Import data**, selecting the matching record type. Expected: 3 movies, 3 people, 1 song. These records are fictional.
 
-Follow [the sample guide](examples/README.md) to attach credits through a movie's **People** and **Songs** actions. Search for **Avery Stone** under Cast member and **Morgan River** under Director: Harbor Lights should be the single match. The app searches stored records; it does not download movie information.
+Follow [the sample guide](examples/README.md) to attach credits through a movie's **People** and **Songs** actions. Search for **Avery Stone** under Cast member and **Morgan River** under Director: Harbor Lights should be the single match. Catalog searches use stored records. Use **Discover** separately to review online metadata and let an administrator import it.
 
 CSV is UTF-8, **no header or ID column**, with these exact column orders:
 
@@ -190,7 +201,7 @@ For a non-default database instance, also supply `-DatabaseConfig C:/your-local-
 
 ## Screenshots and help
 
-[Screenshot walkthrough](docs/screenshots.md): home, sign-in, member/admin controls, combined search, imports, forms, Help, and a phone layout. **Help** inside the app explains current user workflows.
+[Screenshot walkthrough](docs/screenshots.md): home, sign-in, member/admin controls, combined search, imports, forms, Help, and a phone layout. The [December 1 verification](docs/verification-20261201.md#browser-screenshots) adds the current full-catalog desktop and member phone assistant screens. **Help** inside the app explains current user workflows.
 
 ## Troubleshooting
 
@@ -202,7 +213,9 @@ For a non-default database instance, also supply `-DatabaseConfig C:/your-local-
 | Unknown table / empty catalog | Import schema into `DB_NAME`; an empty catalog is normal before adding data |
 | Bootstrap fails | Empty `users`, valid email/password, CLI uses the same local configuration |
 | USER cannot open Admin | Expected role enforcement; use the administrator account |
-| Search has no matches | Add people and credits first; shorten a name or clear filters |
+| Search has no matches | Add people and credits first; shorten a name or clear filters; use Discover for reviewed online lookup |
+| Discover cannot load source data | Check internet access, PHP cURL and its trusted CA bundle; a busy provider may need a later retry |
+| Discover has no import button | Sign in as an administrator and apply migration 008 with the migration account |
 | CSV rejected | File type, encoding, column order, field lengths and PHP upload limits |
 | Styling/tables missing | Preserve local assets, enable JavaScript, inspect browser console |
 | XAMPP permission-table corruption | Database-server installation issue; use a clean instance or verified server backup. App schema import cannot repair MariaDB system tables |
@@ -228,9 +241,11 @@ python tests/run_week9.py --php C:/xampp/php/php.exe --mysql C:/xampp/mysql/bin/
 
 The **test** database account needs CREATE/DROP DATABASE privileges. Set `OMDB_TEST_DB_SERVER`, `OMDB_TEST_DB_USER`, and `OMDB_TEST_DB_PASSWORD` if needed. This runner creates random accounts and exclusive disposable databases, copies source without local credentials, runs seven suites, records expected/actual/pass/fail, and cleans up. Never point standalone HTTP scripts at a live database. For a custom database port, both PHP's `mysqli.default_port` and the MySQL client's port must match; the [final report](docs/final-test-report.md#reproduction-and-limits) documents the isolated port-3307 setup.
 
+The **December 1** run passed **1,203 regression checks**: 62 backend, 273 combined search, 40 online-catalog, 314 security HTTP, 144 UI HTTP, 366 edge-case matrix and 4 installation-session checks. Separately, the installed Apache site passed **161 HTTP checks**, live providers passed **19 disposable-database checks**, and the browser passed **22 observations** at desktop, 768-pixel tablet and 390-pixel phone widths. Syntax checks passed for **126 maintained PHP files** and **three shared JavaScript files**. All **239 compared source/config/schema files** matched the local checkout. [Current report](docs/verification-20261201.md) includes expected/actual outcomes, screenshots and data-preservation evidence.
+
 The November 24 baseline run passed **1,141 functional checks**: 62 backend, 273 combined search, 307 security HTTP, 134 UI HTTP, 361 matrix cases and 4 installation-session checks. The 361 matrix cases are included in that total. November 24 additionally verified 130 HTTP checks on the installed full catalog, 123 PHP files and three maintained JavaScript files for syntax, a tracked-source secret scan and representative responsive/theme/login flows. Those installed-site and browser observations are reported separately from the regression total.
 
-The earlier independent fresh GitHub installation passed **1,135 functional checks** and **38 fresh-install acceptance checks** on November 9; the later total includes the added poster/session cases. See the [current presentation-readiness evidence](docs/presentation-readiness-20261124.md), [final static-analysis and functional-test report](docs/final-test-report.md) and [fresh-install record](docs/fresh-installation.md). GitHub Actions repeats syntax, secrets and all seven suites on MariaDB 10.4 and MySQL 8.0.
+The earlier independent fresh GitHub installation passed **1,135 functional checks** and **38 fresh-install acceptance checks** on November 9; the later total includes the added poster/session cases. See the [November 24 presentation-readiness evidence](docs/presentation-readiness-20261124.md), [final static-analysis and functional-test report](docs/final-test-report.md) and [fresh-install record](docs/fresh-installation.md). GitHub Actions repeats syntax, secrets and all seven suites on MariaDB 10.4 and MySQL 8.0.
 
 Enable local hooks with `git config core.hooksPath .githooks` and PHP on PATH. Before uploading, run `php tools/check-secrets.php --all`. These checks do not erase old Git history.
 
