@@ -10,7 +10,7 @@ From a clean Git checkout, run:
 python tools/package-release.py --output C:/omdb-delivery/omdb2-final.zip
 ```
 
-The builder requires a clean tracked source state, reads files from the committed tree with `git archive`, and verifies the ZIP entries match that tree. The archive has one top-level `omdb-final/` folder. An adjacent `.manifest.json` records commit/tree IDs, file count and SHA-256. It rejects tracked local credentials, environment files, database dumps, logs and nested ZIP artifacts. It includes only the three reviewed schema/migration/test-fixture SQL files. Run the secret scanner before committing; the package builder's path checks are not a content secret scanner.
+The builder requires a clean tracked source state, reads files from the committed tree with `git archive`, and verifies the ZIP entries match that tree. The archive has one top-level `omdb-final/` folder. An adjacent `.manifest.json` records commit/tree IDs, file count and SHA-256. It rejects tracked local credentials, environment files, database dumps, logs and nested ZIP artifacts. It includes only the four reviewed schema/migration/test-fixture SQL files. Run the secret scanner before committing; the package builder's path checks are not a content secret scanner.
 
 The ZIP supplies PHP, local UI libraries/assets, schema/migration, examples, screenshots, documentation and test tooling. Install XAMPP/PHP/database/Python separately as appropriate. No database server, database rows, first-admin password, local configuration or Git history is packaged.
 

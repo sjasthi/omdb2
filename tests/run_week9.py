@@ -23,8 +23,8 @@ def main():
     parser.add_argument('--output', required=True, type=Path, help='Private results directory outside the source/web root')
     parser.add_argument('--php', default=shutil.which('php') or r'C:\xampp\php\php.exe')
     parser.add_argument('--mysql', default=shutil.which('mysql') or r'C:\xampp\mysql\bin\mysql.exe')
-    parser.add_argument('--suites', nargs='+', choices=['backend','movie-search','security','ui','matrix','sessions'],
-                        default=['backend','movie-search','security','ui','matrix','sessions'],
+    parser.add_argument('--suites', nargs='+', choices=['backend','movie-search','online','security','ui','matrix','sessions'],
+                        default=['backend','movie-search','online','security','ui','matrix','sessions'],
                         help='Run selected suites; the default runs every suite.')
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
@@ -80,6 +80,7 @@ def main():
             print('Isolated Week 9 fixture created.', flush=True)
             if 'backend' in args.suites: run('backend', [args.php, 'tests/backend.php'])
             if 'movie-search' in args.suites: run('movie-search', [args.php, 'tests/movie-search.php'])
+            if 'online' in args.suites: run('online', [args.php, 'tests/online-catalog.php'])
             with socket.socket() as sock:
                 sock.bind(('127.0.0.1', 0)); port = sock.getsockname()[1]
             env.update(OMDB_TEST_URL=f'http://127.0.0.1:{port}/', OMDB_TEST_RESULTS=str(output / 'security.json'),

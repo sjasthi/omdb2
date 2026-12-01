@@ -70,7 +70,8 @@ function migration_preflight(mysqli $db): array {
     }
     $emailDuplicates = (int)$db->query('SELECT COUNT(*) n FROM (SELECT email FROM users GROUP BY email HAVING COUNT(*)>1) d')->fetch_assoc()['n'];
     if ($emailDuplicates) { $blockers[] = 'users: duplicate emails must be resolved explicitly.'; }
-    return ['blockers'=>$blockers, 'repairs'=>$repairs];
+    $online=(bool)$db->query("SELECT 1 FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='catalog_sources'")->num_rows;
+    return ['blockers'=>$blockers, 'repairs'=>$repairs, 'pending_updates'=>$online?[]:['008_online_catalog']];
 }
 function migration_archive(mysqli $db, string $table, string $reason, array $row): void {
     $json = json_encode($row, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
@@ -123,6 +124,8 @@ function migration_apply(mysqli $db, bool $repair): array {
     foreach ($indexes as $index) { if (!$index['Non_unique']) { $uniqueEmail[$index['Key_name']][] = $index['Column_name']; } }
     if (!in_array(['email'], $uniqueEmail, true)) { $db->query('ALTER TABLE users ADD UNIQUE KEY uq_users_email (email)'); }
     $db->query("INSERT INTO omdb_schema_migrations (version) VALUES ('007_database_cleanup') ON DUPLICATE KEY UPDATE version=VALUES(version)");
+    $onlineSql=preg_replace('/^--.*$/m','',file_get_contents(dirname(__DIR__).'/sql/migrations/008_online_catalog.sql'));
+    foreach (array_filter(array_map('trim',explode(';',$onlineSql))) as $statement) { $db->query($statement); }
     return $plan;
 }
 

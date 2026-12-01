@@ -21,7 +21,7 @@ try {
     }
     $add('Catalog tables', true, $counts);
     $foreignKeys = (int)db_query($db, "SELECT COUNT(*) FROM information_schema.REFERENTIAL_CONSTRAINTS WHERE CONSTRAINT_SCHEMA=DATABASE() AND DELETE_RULE='CASCADE'")->fetch_row()[0];
-    $add('Cascading foreign keys', $foreignKeys === 17, $foreignKeys);
+    $add('Cascading foreign keys', $foreignKeys === 20, $foreignKeys);
     $emailIndex = db_query($db, "SELECT INDEX_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='users' AND COLUMN_NAME='email' AND NON_UNIQUE=0")->num_rows;
     $add('Unique account email', $emailIndex > 0, $emailIndex > 0 ? 'present' : 'missing');
     $add('Administrator account', (bool)db_query($db, "SELECT id FROM users WHERE role IN ('ADMIN','SUPER-ADMIN') LIMIT 1")->num_rows, 'account presence checked');

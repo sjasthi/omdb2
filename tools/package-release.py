@@ -22,7 +22,7 @@ def main():
     commit = git('rev-parse', 'HEAD').decode().strip()
     tree = git('rev-parse', 'HEAD^{tree}').decode().strip()
     paths = git('ls-tree', '-r', '--name-only', '-z', commit).decode().strip('\0').split('\0')
-    allowed_sql = {'sql/schema.sql', 'sql/migrations/007_database_cleanup.sql', 'tests/fixtures/week6-schema.sql'}
+    allowed_sql = {'sql/schema.sql', 'sql/migrations/007_database_cleanup.sql', 'sql/migrations/008_online_catalog.sql', 'tests/fixtures/week6-schema.sql'}
     for path in paths:
         name = Path(path).name.lower()
         if (name == 'db_credentials.php' or '.private.' in name or name.startswith('.env') or name.endswith(('.local.php', '.log', '.bak', '.zip'))

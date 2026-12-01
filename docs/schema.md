@@ -1,6 +1,10 @@
 # Current database schema
 
-Authoritative setup: [sql/schema.sql](../sql/schema.sql). This dictionary was generated from a fresh import on November 9, 2026, then checked against that schema: **23 InnoDB tables**, **17 foreign keys**, unique account email, and no seeded accounts. Use [database.md](database.md) for transactions/migration details and [README.md](../README.md) for setup.
+Authoritative setup: [sql/schema.sql](../sql/schema.sql). The November 9 dictionary was extended on December 1, 2026 with online source tracking: **24 InnoDB tables**, **20 foreign keys**, unique account email, and no seeded accounts. Use [database.md](database.md) for transactions/migration details and [README.md](../README.md) for setup.
+
+## Source tracking
+
+`catalog_sources` uses `(provider, kind, external_id)` as its primary key. Nullable `movie_id`, `people_id` and `song_id` foreign keys cascade on deletion. A CHECK constraint requires exactly one owner matching `kind`. `source_title` (500), `source_url` (255), and `imported_at` retain provenance. See [online catalog behavior](online-catalog.md).
 
 ## Core relationship diagram
 
@@ -23,6 +27,9 @@ erDiagram
     songs ||--o{ song_media : media
     songs ||--o{ song_keywords : keywords
     songs ||--o{ song_trivia : trivia
+    movies ||--o{ catalog_sources : movie_source
+    people ||--o{ catalog_sources : person_source
+    songs ||--o{ catalog_sources : recording_source
     users {
         int id PK
         string email UK

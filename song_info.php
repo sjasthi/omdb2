@@ -159,6 +159,12 @@ year_made
 
 
 
+<section aria-labelledby="song-credit-heading"><h2 id="song-credit-heading">Credits</h2>
+<?php $credits=db_query($db,'SELECT p.people_id,p.stage_name,sp.role FROM song_people sp JOIN people p ON p.people_id=sp.people_id WHERE sp.song_id=? ORDER BY p.stage_name,sp.role',[$song_id])->fetch_all(MYSQLI_ASSOC); ?>
+<?php if (!$credits) { ?><p>No song credits have been added.</p><?php } else { ?>
+<table class="table table-striped"><caption>People credited to this song</caption><thead><tr><th>Person</th><th>Role</th></tr></thead><tbody>
+<?php foreach ($credits as $credit) { ?><tr><td><a href="people_info.php?people_id=<?php echo h($credit['people_id']); ?>"><?php echo h($credit['stage_name']); ?></a></td><td><?php echo h($credit['role']); ?></td></tr><?php } ?>
+</tbody></table><?php } ?></section>
 <!-- ================== JQuery Data Table script ================================= -->
 
 <script type="text/javascript" language="javascript">
@@ -204,6 +210,8 @@ year_made
 </style>
 
           <?php
+              require_once __DIR__.'/online_catalog.php';
+              echo online_attribution($db,'song',(int)$song_id);
               db_disconnect($db);
               include("./footer.php");
           ?>

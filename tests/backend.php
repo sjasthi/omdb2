@@ -41,7 +41,7 @@ try {
     $_SERVER['REQUEST_METHOD']='POST'; $_POST=['csrf_token'=>$_SESSION['csrf_token']];
     $db=fixture_database(dirname(__DIR__).'/sql/schema.sql');
     $freshContract=catalog_contract($db);
-    check_backend(count($freshContract[2])===17,'All 17 ownership/association foreign keys exist');
+    check_backend(count($freshContract[2])===20,'All 20 ownership/association/source foreign keys exist');
     check_backend(scalar($db,'SELECT COUNT(*) FROM users')===0,'Fresh schema seeds no credentials');
     $movie=db_transaction($db,function () use($db) { return catalog_insert_movie($db,['native_name'=>'నమస్తే','english_name'=>"O'Reilly <b>Movie</b>",'year'=>2020]); });
     $person=catalog_insert_person($db,['stage_name'=>"O'Reilly"]);

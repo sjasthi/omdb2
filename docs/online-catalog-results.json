@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-01",
+  "regression_counts": {
+    "backend": 62,
+    "movie-search": 273,
+    "online": 40,
+    "security": 314,
+    "ui": 144,
+    "matrix": 366,
+    "sessions": 4
+  },
+  "regression_passed": 1203,
+  "regression_failed": 0,
+  "regression_database_removed": true,
+  "live_provider_checks": [
+    {
+      "check": "ADMIN fixture login",
+      "passed": true,
+      "actual": "HTTP 302"
+    },
+    {
+      "check": "USER fixture login",
+      "passed": true,
+      "actual": "HTTP 302"
+    },
+    {
+      "check": "Live movie search",
+      "passed": true,
+      "actual": "HTTP 200"
+    },
+    {
+      "check": "Movie preview exposes source and import form",
+      "passed": true,
+      "actual": "HTTP 200"
+    },
+    {
+      "check": "Admin import commits via real HTTP endpoint",
+      "passed": true,
+      "actual": "HTTP 302"
+    },
+    {
+      "check": "Imported detail displays credits and provenance",
+      "passed": true,
+      "actual": {
+        "status": 200,
+        "director": true,
+        "source_heading": true,
+        "provider": true
+      }
+    },
+    {
+      "check": "New movie metadata displays runtime and genre",
+      "passed": true,
+      "actual": "169 minutes; science fiction"
+    },
+    {
+      "check": "Imported cast and director support combined search",
+      "passed": true,
+      "actual": "HTTP 200"
+    },
+    {
+      "check": "Exactly one movie added",
+      "passed": true,
+      "actual": "4"
+    },
+    {
+      "check": "Repeat HTTP import preserves record count",
+      "passed": true,
+      "actual": "HTTP 302"
+    },
+    {
+      "check": "Member preview has no import control",
+      "passed": true,
+      "actual": "HTTP 200"
+    },
+    {
+      "check": "Member import forbidden",
+      "passed": true,
+      "actual": "HTTP 403"
+    },
+    {
+      "check": "Live person search",
+      "passed": true,
+      "actual": "HTTP 200"
+    },
+    {
+      "check": "Live person preview",
+      "passed": true,
+      "actual": "HTTP 200"
+    },
+    {
+      "check": "Person import",
+      "passed": true,
+      "actual": "HTTP 302"
+    },
+    {
+      "check": "Live music search with artist filter",
+      "passed": true,
+      "actual": "HTTP 200"
+    },
+    {
+      "check": "Music preview",
+      "passed": true,
+      "actual": "HTTP 200"
+    },
+    {
+      "check": "Song import",
+      "passed": true,
+      "actual": "HTTP 302"
+    },
+    {
+      "check": "Song detail includes performer and source",
+      "passed": true,
+      "actual": {
+        "status": 200,
+        "performer": true,
+        "provider": true
+      }
+    }
+  ],
+  "live_test_database_removed": true,
+  "catalog_preservation": {
+    "deployment_files": [
+      ".gitignore",
+      ".htaccess",
+      "README.md",
+      "discover.php",
+      "docs/database.md",
+      "docs/deployment.md",
+      "docs/known-limitations.md",
+      "docs/online-catalog.md",
+      "docs/presentation/startup.md",
+      "docs/schema.md",
+      "help.php",
+      "import_discovered.php",
+      "movie_info.php",
+      "nav.php",
+      "online_catalog.php",
+      "people_info.php",
+      "search.php",
+      "security.php",
+      "song_info.php",
+      "sql/migrations/008_online_catalog.sql",
+      "sql/schema.sql",
+      "tests/admin_routes.json",
+      "tests/backend.php",
+      "tests/online-catalog.php",
+      "tests/run_week9.py",
+      "tests/ui_http_test.py",
+      "tools/check-demo.php",
+      "tools/migrate.php",
+      "tools/package-release.py",
+      "ui.php"
+    ],
+    "original_tables_unchanged": 22,
+    "changed_catalog_tables": [],
+    "new_table": "catalog_sources",
+    "source_rows": 0,
+    "migration_version": "008_online_catalog",
+    "counts": {
+      "movies": 3997,
+      "people": 15,
+      "songs": 3,
+      "users": 4
+    },
+    "tables": 24,
+    "foreign_keys": 20
+  },
+  "php_syntax_files": 126,
+  "browser_checks": [
+    "Original administrator login and Discover navigation",
+    "Live Interstellar search and source preview",
+    "Canonical preview includes director/cast, genre, country, language and runtime",
+    "Only administrator preview exposes import control",
+    "Original member login and live Imagine / John Lennon search",
+    "Member preview has no import button",
+    "390-pixel phone layout has no page overflow",
+    "Dark/light mode switching works on assistant",
+    "No browser console warnings or errors",
+    "Viewport restored and original full-catalog home left signed out"
+  ],
+  "live_catalog_data_imported": false
+}

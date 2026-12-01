@@ -1,0 +1,1251 @@
+{
+  "date": "2026-12-01",
+  "application_url": "http://127.0.0.1/omdb/",
+  "commit": "3d6201318595c3ac58f9a0cbb67d19f6a4a313b7",
+  "regression_counts": {
+    "backend": 62,
+    "movie-search": 273,
+    "online": 40,
+    "security": 314,
+    "ui": 144,
+    "matrix": 366,
+    "sessions": 4
+  },
+  "regression_passed": 1203,
+  "regression_failed": 0,
+  "regression_database_removed": true,
+  "installed_http_passed": 161,
+  "installed_http_failed": 0,
+  "installed_http_checks": [
+    {
+      "check": "guest: index.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: movies.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: people.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: songs.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: help.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: about.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: advance_movie_search.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: search_data.php?type=people",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: search_data.php?type=songs",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: search.php?text_search=Fight+Club&search=",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: movies_data.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: movies_keywords.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: movies_media.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: movies_numbers.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: movies_quotes.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: movies_trivia.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: people_trivia.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: songs_keyword.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: songs_media.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: songs_trivia.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: movie_info.php?movie_id=20212",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: people_info.php?people_id=28",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: song_info.php?song_id=5",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: advance_movie_search.php?cast_member=Matthew+McConaughey&director=Christopher+Nolan",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "guest: advance_movie_search.php?cast_member=NoSuchContributor_20261201",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "protected file: db_credentials.php",
+      "expected": "HTTP 403, no technical error",
+      "actual": "HTTP 403; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "protected file: sql/schema.sql",
+      "expected": "HTTP 403, no technical error",
+      "actual": "HTTP 403; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "protected file: online_catalog.php",
+      "expected": "HTTP 403, no technical error",
+      "actual": "HTTP 403; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "protected file: sql/migrations/008_online_catalog.sql",
+      "expected": "HTTP 403, no technical error",
+      "actual": "HTTP 403; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "protected file: tools/check-demo.php",
+      "expected": "HTTP 404, no technical error",
+      "actual": "HTTP 404; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "Guest admin-page access",
+      "expected": "Redirect to sign-in",
+      "actual": "/omdb/login.php",
+      "passed": true
+    },
+    {
+      "check": "user: existing login",
+      "expected": "Member badge",
+      "actual": "valid",
+      "passed": true
+    },
+    {
+      "check": "user: index.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: movies.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: people.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: songs.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: help.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: about.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: advance_movie_search.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: search_data.php?type=people",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: search_data.php?type=songs",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: search.php?text_search=Fight+Club&search=",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: movies_data.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: movies_keywords.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: movies_media.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: movies_numbers.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: movies_quotes.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: movies_trivia.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: people_trivia.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: songs_keyword.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: songs_media.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: songs_trivia.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: movie_info.php?movie_id=20212",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: people_info.php?people_id=28",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: song_info.php?song_id=5",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: advance_movie_search.php?cast_member=Matthew+McConaughey&director=Christopher+Nolan",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: advance_movie_search.php?cast_member=NoSuchContributor_20261201",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: reports.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: reports_actors.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: reports_actors_actresses.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: reports_lyricist.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: query_movies.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: query_songs.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: games.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: games_base_chars_user.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: anagrammer.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: movie_in_movies.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: discover.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: admin menu visibility",
+      "expected": "Matches account role",
+      "actual": "checked",
+      "passed": true
+    },
+    {
+      "check": "user: Discover visible",
+      "expected": "Discover available after login",
+      "actual": "checked",
+      "passed": true
+    },
+    {
+      "check": "user: setup.php",
+      "expected": "HTTP 403, no technical error",
+      "actual": "HTTP 403; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: create_movie.php",
+      "expected": "HTTP 403, no technical error",
+      "actual": "HTTP 403; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: create_people.php",
+      "expected": "HTTP 403, no technical error",
+      "actual": "HTTP 403; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: create_song.php",
+      "expected": "HTTP 403, no technical error",
+      "actual": "HTTP 403; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: sign_up.php",
+      "expected": "HTTP 403, no technical error",
+      "actual": "HTTP 403; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "user: import_discovered.php",
+      "expected": "HTTP 403, no technical error",
+      "actual": "HTTP 403; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: existing login",
+      "expected": "Administrator badge",
+      "actual": "valid",
+      "passed": true
+    },
+    {
+      "check": "admin: index.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: movies.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: people.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: songs.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: help.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: about.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: advance_movie_search.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: search_data.php?type=people",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: search_data.php?type=songs",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: search.php?text_search=Fight+Club&search=",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: movies_data.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: movies_keywords.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: movies_media.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: movies_numbers.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: movies_quotes.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: movies_trivia.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: people_trivia.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: songs_keyword.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: songs_media.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: songs_trivia.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: movie_info.php?movie_id=20212",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: people_info.php?people_id=28",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: song_info.php?song_id=5",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: advance_movie_search.php?cast_member=Matthew+McConaughey&director=Christopher+Nolan",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: advance_movie_search.php?cast_member=NoSuchContributor_20261201",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: reports.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: reports_actors.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: reports_actors_actresses.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: reports_lyricist.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: query_movies.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: query_songs.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: games.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: games_base_chars_user.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: anagrammer.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: movie_in_movies.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: discover.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: admin menu visibility",
+      "expected": "Matches account role",
+      "actual": "checked",
+      "passed": true
+    },
+    {
+      "check": "admin: Discover visible",
+      "expected": "Discover available after login",
+      "actual": "checked",
+      "passed": true
+    },
+    {
+      "check": "admin: setup.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: setup.php token",
+      "expected": "CSRF form token",
+      "actual": "present",
+      "passed": true
+    },
+    {
+      "check": "admin: create_movie.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: create_movie.php token",
+      "expected": "CSRF form token",
+      "actual": "present",
+      "passed": true
+    },
+    {
+      "check": "admin: create_people.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: create_people.php token",
+      "expected": "CSRF form token",
+      "actual": "present",
+      "passed": true
+    },
+    {
+      "check": "admin: create_song.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: create_song.php token",
+      "expected": "CSRF form token",
+      "actual": "present",
+      "passed": true
+    },
+    {
+      "check": "admin: sign_up.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: sign_up.php token",
+      "expected": "CSRF form token",
+      "actual": "present",
+      "passed": true
+    },
+    {
+      "check": "admin: add_movie_posters.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: add_movie_posters.php token",
+      "expected": "CSRF form token",
+      "actual": "present",
+      "passed": true
+    },
+    {
+      "check": "admin: movies_anagram.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: movies_anagram.php token",
+      "expected": "CSRF form token",
+      "actual": "present",
+      "passed": true
+    },
+    {
+      "check": "admin: games_base_chars_admin.php",
+      "expected": "HTTP 200, no technical error",
+      "actual": "HTTP 200; technical error=False",
+      "passed": true
+    },
+    {
+      "check": "admin: games_base_chars_admin.php token",
+      "expected": "CSRF form token",
+      "actual": "present",
+      "passed": true
+    },
+    {
+      "check": "Guest assistant access",
+      "expected": "Redirect to sign-in",
+      "actual": "/omdb/login.php",
+      "passed": true
+    },
+    {
+      "check": "Imported cast/director search",
+      "expected": "One Interstellar match",
+      "actual": "checked",
+      "passed": true
+    },
+    {
+      "check": "Zero-result search",
+      "expected": "Clear no-match result",
+      "actual": "checked",
+      "passed": true
+    },
+    {
+      "check": "Imported movie metadata",
+      "expected": "Year, runtime, credits and source link",
+      "actual": "checked",
+      "passed": true
+    },
+    {
+      "check": "Imported song detail",
+      "expected": "Title, performer and source link",
+      "actual": "checked",
+      "passed": true
+    },
+    {
+      "check": "Imported person detail",
+      "expected": "Name and source link",
+      "actual": "checked",
+      "passed": true
+    },
+    {
+      "check": "Local asset: ajax/jquery-3.2.1.min.js",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: ajax/select2/dist/css/select2.min.css",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: ajax/select2/dist/js/select2.min.js",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: basechars.css",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: fonts/css/all.css",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: fonts/css/v4-shims.min.css",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: images/movies.png",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: images/no-image.png",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: images/omdb_logo.png",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: scripts/catalog-ui.js?v=55b00d5b43d9",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: scripts/layout.js?v=3b5d895aec66",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: scripts/theme.js?v=2b709441cf51",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: styles/mainStyleSheet.css?v=df8736f007de",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: styles/responsive.css?v=cfaaf0d29731",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: styles/theme.css?v=95a5ff7fb8f3",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: styles/ui.css?v=c508ce7d8d42",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: vendor/animate/animate.min.css",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: vendor/bootstrap/css/bootstrap.min.css",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: vendor/bootstrap/js/bootstrap.min.js",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: vendor/datatables/dataTables.bootstrap.min.css",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: vendor/datatables/dataTables.bootstrap.min.js",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: vendor/datatables/jquery.dataTables.min.js",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: vendor/toastr/toastr.min.css",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Local asset: vendor/toastr/toastr.min.js",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    }
+  ],
+  "live_provider_passed": 19,
+  "live_provider_checks": [
+    {
+      "check": "ADMIN fixture login",
+      "passed": true,
+      "actual": "HTTP 302"
+    },
+    {
+      "check": "USER fixture login",
+      "passed": true,
+      "actual": "HTTP 302"
+    },
+    {
+      "check": "Live movie search",
+      "passed": true,
+      "actual": "HTTP 200"
+    },
+    {
+      "check": "Movie preview exposes source and import form",
+      "passed": true,
+      "actual": "HTTP 200"
+    },
+    {
+      "check": "Admin import commits via real HTTP endpoint",
+      "passed": true,
+      "actual": "HTTP 302"
+    },
+    {
+      "check": "Imported detail displays credits and provenance",
+      "passed": true,
+      "actual": {
+        "status": 200,
+        "director": true,
+        "source_heading": true,
+        "provider": true
+      }
+    },
+    {
+      "check": "New movie metadata displays runtime and genre",
+      "passed": true,
+      "actual": "169 minutes; science fiction"
+    },
+    {
+      "check": "Imported cast and director support combined search",
+      "passed": true,
+      "actual": "HTTP 200"
+    },
+    {
+      "check": "Exactly one movie added",
+      "passed": true,
+      "actual": "4"
+    },
+    {
+      "check": "Repeat HTTP import preserves record count",
+      "passed": true,
+      "actual": "HTTP 302"
+    },
+    {
+      "check": "Member preview has no import control",
+      "passed": true,
+      "actual": "HTTP 200"
+    },
+    {
+      "check": "Member import forbidden",
+      "passed": true,
+      "actual": "HTTP 403"
+    },
+    {
+      "check": "Live person search",
+      "passed": true,
+      "actual": "HTTP 200"
+    },
+    {
+      "check": "Live person preview",
+      "passed": true,
+      "actual": "HTTP 200"
+    },
+    {
+      "check": "Person import",
+      "passed": true,
+      "actual": "HTTP 302"
+    },
+    {
+      "check": "Live music search with artist filter",
+      "passed": true,
+      "actual": "HTTP 200"
+    },
+    {
+      "check": "Music preview",
+      "passed": true,
+      "actual": "HTTP 200"
+    },
+    {
+      "check": "Song import",
+      "passed": true,
+      "actual": "HTTP 302"
+    },
+    {
+      "check": "Song detail includes performer and source",
+      "passed": true,
+      "actual": {
+        "status": 200,
+        "performer": true,
+        "provider": true
+      }
+    }
+  ],
+  "live_test_database_removed": true,
+  "browser_checks": [
+    {
+      "check": "Movie filter returns one Interstellar",
+      "passed": true,
+      "actual": "1 from 3,998"
+    },
+    {
+      "check": "Admin movie controls visible",
+      "passed": true,
+      "actual": "Create/edit/delete available"
+    },
+    {
+      "check": "Clear filters restores complete movie catalog",
+      "passed": true,
+      "actual": "3,998 records"
+    },
+    {
+      "check": "People filter finds imported Spielberg",
+      "passed": true,
+      "actual": "1 of 28"
+    },
+    {
+      "check": "Song filtering finds imported recording",
+      "passed": true,
+      "actual": "1 of 4"
+    },
+    {
+      "check": "Clear restores four songs",
+      "passed": true,
+      "actual": "4 songs"
+    },
+    {
+      "check": "Admin create form labels and CSRF",
+      "passed": true,
+      "actual": "Required title and form CSRF present"
+    },
+    {
+      "check": "Light theme toggle",
+      "passed": true,
+      "actual": "Light enabled"
+    },
+    {
+      "check": "Dark theme restored",
+      "passed": true,
+      "actual": "Dark restored"
+    },
+    {
+      "check": "Logout clears administrator navigation",
+      "passed": true,
+      "actual": "Guest; admin navigation absent"
+    },
+    {
+      "check": "Original member login and hidden admin menu",
+      "passed": true,
+      "actual": "Member badge, no Admin link"
+    },
+    {
+      "check": "Member provider preview has no import action",
+      "passed": true,
+      "actual": "Preview permitted; import absent"
+    },
+    {
+      "check": "Assistant fits 1366px",
+      "passed": true,
+      "actual": {
+        "page": 1351,
+        "viewport": 1366
+      }
+    },
+    {
+      "check": "Assistant fits 768px",
+      "passed": true,
+      "actual": {
+        "page": 753,
+        "viewport": 768
+      }
+    },
+    {
+      "check": "Assistant fits 390px",
+      "passed": true,
+      "actual": {
+        "page": 375,
+        "viewport": 390
+      }
+    },
+    {
+      "check": "Phone menu opens for members",
+      "passed": true,
+      "actual": "Expanded mobile navigation, no admin item"
+    },
+    {
+      "check": "Member catalog exposes only view actions",
+      "passed": true,
+      "actual": "View available; edit/delete absent"
+    },
+    {
+      "check": "Catalog fits 390px",
+      "passed": true,
+      "actual": {
+        "page": 375,
+        "viewport": 390
+      }
+    },
+    {
+      "check": "Catalog fits 768px",
+      "passed": true,
+      "actual": {
+        "page": 753,
+        "viewport": 768
+      }
+    },
+    {
+      "check": "Catalog fits 1366px",
+      "passed": true,
+      "actual": {
+        "page": 1351,
+        "viewport": 1366
+      }
+    },
+    {
+      "check": "Original admin login restored",
+      "passed": true,
+      "actual": "Administrator badge and admin navigation"
+    },
+    {
+      "check": "Browser console has no warnings or errors",
+      "passed": true,
+      "actual": []
+    }
+  ],
+  "database_tables_unchanged": 24,
+  "database_tables_changed": [],
+  "catalog_counts": {
+    "movies": 3998,
+    "people": 28,
+    "songs": 4,
+    "users": 4
+  },
+  "foreign_keys": 20,
+  "installed_source_files_match": 239,
+  "php_syntax_files_passed": 126,
+  "javascript_syntax_files_passed": [
+    "scripts/layout.js",
+    "scripts/catalog-ui.js",
+    "scripts/theme.js"
+  ],
+  "working_tree_clean": true,
+  "preflight_ready": true,
+  "application_code_changed": false,
+  "live_catalog_writes_performed": false,
+  "screenshots": [
+    "desktop.jpg",
+    "phone.jpg"
+  ],
+  "verified_application_tree": "aec72406e9558fbf9254c1f8dc3743e39fed9e44",
+  "commit_scope": "Local application commit tested before documentation publication; verified_application_tree identifies its complete Git tree."
+}
