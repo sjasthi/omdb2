@@ -20,6 +20,7 @@ if ($movie_filters !== null) {
 
      include("./nav.php");
   ?>
+<?php if (is_logged_in() && $name!=='') { ?><p><a class="btn btn-default" href="discover.php?query=<?php echo h(rawurlencode(mb_substr($name,0,180))); ?>">Find more records online</a></p><?php } ?>
 
 
 
@@ -110,7 +111,7 @@ $query = mysqli_stmt_get_result($stmt);
 
 
           <?php
-          $name1 = trim($_POST['text_search'] ?? '');
+          $name1 = $name;
 $count1 = 0;
 
 $people_search_term = '%' . $name1 . '%';
@@ -184,7 +185,7 @@ $query1 = mysqli_stmt_get_result($stmt_people);
 
 
         <?php
-        $name2 = trim($_POST['text_search'] ?? '');
+        $name2 = $name;
 $count2 = 0;
 
 $song_search_term = '%' . $name2 . '%';

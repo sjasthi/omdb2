@@ -4,7 +4,9 @@ OMDB2 is a PHP/MySQL catalog for movies, people, songs, and their credits. Visit
 
 This repository contains the application, an empty schema, fictional sample data, installation instructions, screenshots, and reproducible tests. Start here for a new installation; an old developer database or password is not required.
 
-**Latest verification: November 24, 2026.** The current application passed **1,141 regression checks** and **130 additional installed-site HTTP checks**. Both existing login roles, search, dark mode and representative phone/tablet/desktop layouts were checked. The complete 23-table local catalog remained unchanged. See the [presentation-readiness report](docs/presentation-readiness-20261124.md) for scope and expected/actual evidence.
+**Online-assistant verification: December 1, 2026.** All **1,203 regression checks** and **19 live-provider HTTP checks** passed. Existing catalog records/accounts were preserved. [Current evidence](docs/online-catalog-results.json).
+
+**Prior baseline verification: November 24, 2026.** The application before the online assistant passed **1,141 regression checks** and **130 additional installed-site HTTP checks**. Both existing login roles, search, dark mode and representative phone/tablet/desktop layouts were checked. The complete 23-table local catalog remained unchanged. See the [presentation-readiness report](docs/presentation-readiness-20261124.md) for scope and expected/actual evidence.
 
 ![OMDB home page with the fictional sample catalog](docs/screenshots/home.jpg)
 
@@ -20,12 +22,28 @@ The original local catalog was restored with the current code on November 17, 20
 
 The restored full catalog and the optional three-movie fictional sample catalog are separate installations. A fresh GitHub install does not include the private 3,997-movie database or its accounts. Create your own logins using the steps below. Do not import the empty schema over an existing catalog; follow [the backup and upgrade guide](docs/deployment.md#updating-an-existing-installation).
 
+## Online catalog assistant
+
+Sign in and choose **Discover** to search Wikidata for movies/people or MusicBrainz for songs. No API credentials are needed. Results show the source, date and artist/description; **Preview** reloads a canonical source record. Members can search/preview, while **Import into OMDB** is available only to administrators and requires POST plus a CSRF token.
+
+The assistant imports reviewed titles, movie years and available movie metadata, with optional directors/cast or recording performers. It records external IDs and source links, prevents repeated imports of the same source ID, and keeps existing local fields intact. Song lyrics, audio and poster images are not downloaded. This is provider-backed lookup rather than generative AI; no provider can guarantee every requested title or credit. [Usage, privacy, limitations and implementation](docs/online-catalog.md).
+
+Existing installations must back up their database and apply the additive `008_online_catalog` migration using a database migration account:
+
+```powershell
+& C:\xampp\php\php.exe tools/migrate.php --check
+& C:\xampp\php\php.exe tools/migrate.php --apply
+& C:\xampp\php\php.exe tools/check-demo.php
+```
+
+The web application's restricted account should remain in use for ordinary browsing/importing. The migration adds one source-tracking table and three cascading foreign keys; it does not replace existing catalog data. Fresh installations use the updated schema directly.
+
 ## Requirements
 
 | Component | Requirement |
 |---|---|
 | Web server | Apache with PHP and `.htaccess` enabled (`AllowOverride All`) |
-| PHP | 8.0+; `mysqli` with mysqlnd, `mbstring`, `fileinfo`, `session`, and `json` |
+| PHP | 8.0+; `mysqli` with mysqlnd, `mbstring`, `fileinfo`, `session`, and `json`; `curl` with a trusted CA bundle for online lookup |
 | Database | MariaDB 10.4+ or MySQL 8.0; InnoDB and UTF-8 support |
 | Browser | JavaScript and cookies enabled |
 | Source download | Git, or GitHub's **Code → Download ZIP** |
@@ -62,7 +80,7 @@ Record the commit for your installation notes. For a ZIP download, extract so `R
 
 In phpMyAdmin, choose **New**, create `omdb_final` with collation **utf8mb4_unicode_ci**, select that database, then use **Import** to load `C:\xampp\htdocs\omdb-final\sql\schema.sql`.
 
-Expected: **23 tables**, **17 cascading foreign keys**, and **zero accounts**. This schema contains no production records or passwords. Historical dumps are not installation inputs.
+Expected: **24 tables**, **20 cascading foreign keys**, and **zero accounts**. This includes online source tracking. The schema contains no production records or passwords. Historical dumps are not installation inputs.
 
 Alternatively, use PowerShell. `-p` prompts privately for your local database administrator password; on stock local XAMPP with no root password, press Enter.
 
@@ -119,7 +137,7 @@ Optional read-only schema check:
 & C:\xampp\php\php.exe tools/migrate.php --check
 ```
 
-Expected: exit 0 and no blockers. Fresh setup already has migration `007_database_cleanup`; do not import the schema again.
+Expected: exit 0 and no blockers or pending updates. Fresh setup already includes migrations `007_database_cleanup` and `008_online_catalog`; do not import the schema again.
 
 ### 6. Open the application and sign in
 
@@ -154,7 +172,7 @@ Use an empty field for an optional value; keep its comma so the column count sta
 
 ### 8. Check startup before a demonstration
 
-From the installed application's folder, this read-only CLI check verifies the connection, catalog tables, 17 cascading foreign keys, unique email index and both account roles:
+From the installed application's folder, this read-only CLI check verifies the connection, catalog tables, 20 cascading foreign keys, unique email index and both account roles:
 
 ```powershell
 & C:\xampp\php\php.exe tools/check-demo.php
@@ -208,11 +226,11 @@ With the database server running, from a Git clone:
 python tests/run_week9.py --php C:/xampp/php/php.exe --mysql C:/xampp/mysql/bin/mysql.exe --output C:/omdb-test-results/final
 ```
 
-The **test** database account needs CREATE/DROP DATABASE privileges. Set `OMDB_TEST_DB_SERVER`, `OMDB_TEST_DB_USER`, and `OMDB_TEST_DB_PASSWORD` if needed. This runner creates random accounts and exclusive disposable databases, copies source without local credentials, runs six suites, records expected/actual/pass/fail, and cleans up. Never point standalone HTTP scripts at a live database. For a custom database port, both PHP's `mysqli.default_port` and the MySQL client's port must match; the [final report](docs/final-test-report.md#reproduction-and-limits) documents the isolated port-3307 setup.
+The **test** database account needs CREATE/DROP DATABASE privileges. Set `OMDB_TEST_DB_SERVER`, `OMDB_TEST_DB_USER`, and `OMDB_TEST_DB_PASSWORD` if needed. This runner creates random accounts and exclusive disposable databases, copies source without local credentials, runs seven suites, records expected/actual/pass/fail, and cleans up. Never point standalone HTTP scripts at a live database. For a custom database port, both PHP's `mysqli.default_port` and the MySQL client's port must match; the [final report](docs/final-test-report.md#reproduction-and-limits) documents the isolated port-3307 setup.
 
-The current full run passed **1,141 functional checks**: 62 backend, 273 combined search, 307 security HTTP, 134 UI HTTP, 361 matrix cases and 4 installation-session checks. The 361 matrix cases are included in that total. November 24 additionally verified 130 HTTP checks on the installed full catalog, 123 PHP files and three maintained JavaScript files for syntax, a tracked-source secret scan and representative responsive/theme/login flows. Those installed-site and browser observations are reported separately from the regression total.
+The November 24 baseline run passed **1,141 functional checks**: 62 backend, 273 combined search, 307 security HTTP, 134 UI HTTP, 361 matrix cases and 4 installation-session checks. The 361 matrix cases are included in that total. November 24 additionally verified 130 HTTP checks on the installed full catalog, 123 PHP files and three maintained JavaScript files for syntax, a tracked-source secret scan and representative responsive/theme/login flows. Those installed-site and browser observations are reported separately from the regression total.
 
-The earlier independent fresh GitHub installation passed **1,135 functional checks** and **38 fresh-install acceptance checks** on November 9; the later total includes the added poster/session cases. See the [current presentation-readiness evidence](docs/presentation-readiness-20261124.md), [final static-analysis and functional-test report](docs/final-test-report.md) and [fresh-install record](docs/fresh-installation.md). GitHub Actions repeats syntax, secrets and all six suites on MariaDB 10.4 and MySQL 8.0.
+The earlier independent fresh GitHub installation passed **1,135 functional checks** and **38 fresh-install acceptance checks** on November 9; the later total includes the added poster/session cases. See the [current presentation-readiness evidence](docs/presentation-readiness-20261124.md), [final static-analysis and functional-test report](docs/final-test-report.md) and [fresh-install record](docs/fresh-installation.md). GitHub Actions repeats syntax, secrets and all seven suites on MariaDB 10.4 and MySQL 8.0.
 
 Enable local hooks with `git config core.hooksPath .githooks` and PHP on PATH. Before uploading, run `php tools/check-secrets.php --all`. These checks do not erase old Git history.
 

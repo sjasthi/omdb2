@@ -1,5 +1,6 @@
 {
   "admin": [
+    "import_discovered.php",
     "add_movie_people.php",
     "add_movie_people_post.php",
     "add_movie_posters.php",
@@ -39,6 +40,7 @@
     "movies_anagram.php"
   ],
   "post": [
+    "import_discovered.php",
     "add_movie_people_post.php",
     "add_the_song.php",
     "attach_song.php",

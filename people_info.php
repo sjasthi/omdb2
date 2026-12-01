@@ -179,6 +179,8 @@ year_made
 </style>
 
 <?php
+    require_once __DIR__.'/online_catalog.php';
+    echo online_attribution($db,'person',(int)$people_id);
     db_disconnect($db);
     include("./footer.php");
 ?>

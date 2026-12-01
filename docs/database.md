@@ -1,6 +1,6 @@
 # Database and backend maintenance
 
-For fresh installation, start with [README.md](../README.md). The [current schema diagram and data dictionary](schema.md) list all 23 tables and their columns. [Deployment and recovery](deployment.md) gives the upgrade/backup sequence.
+For fresh installation, start with [README.md](../README.md). The [current schema diagram and data dictionary](schema.md) list all 24 tables and their columns. [Deployment and recovery](deployment.md) gives the upgrade/backup sequence.
 
 The schema and migration support the Week 6 database with the existing `users(id,email,password,first_name,last_name,role)` layout. The migration preserves entity IDs, account details, and content. Every application table uses InnoDB. Fresh setup and upgrade are compared by column definitions, indexes, and foreign-key deletion rules in `tests/backend.php`.
 
@@ -17,9 +17,11 @@ The schema and migration support the Week 6 database with the existing `users(id
 | `movie_people` | Composite primary key: movie ID, person ID, role, screen name; both IDs are FKs. A person may hold multiple credits. |
 | `song_people` | Composite primary key: song ID, person ID, role; both IDs are FKs. |
 
-All 17 FKs use `ON DELETE CASCADE`. Deleting a movie removes its owned data and associations, preserving the people and songs themselves. Deleting a person removes their trivia and credits, preserving movies/songs. Deleting a song removes its keywords, trivia, media metadata, and associations, preserving movies/people. FKs reject missing parent references. Composite keys prevent identical repeated relationships.
+All 20 FKs use `ON DELETE CASCADE`. Deleting a movie removes its owned data and associations, preserving the people and songs themselves. Deleting a person removes their trivia and credits, preserving movies/songs. Deleting a song removes its keywords, trivia, media metadata, and associations, preserving movies/people. FKs reject missing parent references. Composite keys prevent identical repeated relationships.
 
 `mpr_test_data`, `person_matches`, and `song_matches` have no PHP callers. They are retained for compatibility and to preserve existing data, with primary keys added. Their free-text values are not references to entity IDs. Removing these archival tables is a separate data-retention decision. `omdb_migration_archive` preserves original repaired/quarantined rows; `omdb_schema_migrations` records successful upgrades.
+
+`catalog_sources` adds source identities with three cascading owner FKs and a CHECK constraint. Migration `008_online_catalog` adds it without replacing existing catalog records. `online_catalog.php` imports reviewed source records and optional credits within one transaction, with an advisory lock and persistent provider IDs for repeat-import protection.
 
 `database.php` provides bound queries, generated insert IDs, and `db_transaction()`. `catalog.php` holds shared creation, import, relationship, and edit operations. Movie creation plus number creation, CSV imports, batches of relationships, multi-table edits, related-data creation, and parent deletions commit together or roll back. `catalog_insert_movie()` and the multi-table edit helpers run inside the caller's transaction; this keeps a complete CSV upload inside one transaction. Do not nest `db_transaction()` calls.
 

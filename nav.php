@@ -8,6 +8,7 @@ $navigation = [
     ['HOME','index.php','home.png','Home'], ['MOVIES','movies.php','movies.png','Movies'],
     ['PEOPLE','people.php','people.png','People'], ['SONGS','songs.php','songs.png','Songs'],
     ['REPORTS','reports.php','reports.png','Reports'], ['search','advance_movie_search.php','search.png','Search'],
+    ['DISCOVER','discover.php','search.png','Discover'],
     ['SETUP','setup.php','setup.png','Admin'], ['ABOUT','about.php','about.png','About'],
     ['GAMES','games.php','puzzles.png','Games'], ['HELP','help.php','help.png','Help']
 ];
@@ -53,6 +54,7 @@ $sidebar = $admin_navigation ? 'admin' : ($left_buttons === 'YES' ? ($sidebars[$
         <nav id="primary-nav" aria-label="Main navigation">
             <ul>
             <?php foreach ($navigation as [$key,$href,$icon,$label]) {
+                if ($key === 'DISCOVER' && !is_logged_in()) { continue; }
                 if ($key === 'SETUP' && !is_admin()) { continue; }
                 $active = $nav_selected === $key || ($key === 'search' && $nav_selected === 'search_data'); ?>
                 <li><a href="<?php echo h($href); ?>"<?php echo $active ? ' aria-current="page"' : ''; ?>>

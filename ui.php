@@ -9,6 +9,7 @@ function ui_page_info(): array {
         'songs.php'=>['Songs','Browse song titles, lyrics, themes, and credits.'],
         'advance_movie_search.php'=>['Find movies','Combine cast, director, and title filters to narrow your results.'],
         'search.php'=>['Search results','Results from the movies, people, and songs stored in OMDB.'],
+        'discover.php'=>['Catalog assistant','Find source records online, review them, and let an administrator import them.'],
         'search_data.php'=>['Search the catalog','Choose a search category and enter the details you know.'],
         'advance_people_search.php'=>['Find people','Search the people and credits stored in OMDB.'],
         'advance_song_search.php'=>['Find songs','Search songs by title or contributor.'],

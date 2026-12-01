@@ -8,7 +8,7 @@ Comparison baseline: commit [`ccee862`](https://github.com/sjasthi/omdb2/commit/
 | Authorization | Permissions and write guards varied between PHP pages | Shared login/ADMIN policy; USER accounts cannot perform catalog CRUD; role refresh takes effect during existing sessions |
 | Request/output safety | Repeated request/query/output patterns across handlers | Bound SQL values, escaped HTML/JSON/table output, POST + session CSRF on writes, guarded uploads, safe error responses and blocked internal files |
 | Credentials | Tracked local configuration, dumps and a previous report contained account material | Those artifacts removed from current source; example configuration and secret checks added; historical exposure/rotation follow-up remains explicit |
-| Database IDs and keys | Application-generated IDs and incomplete relational constraints | Generated entity/child IDs, reviewed primary/composite keys, 17 cascading FKs, unique email, schema/migration equivalence checks |
+| Database IDs and keys | Application-generated IDs and incomplete relational constraints | Generated entity/child IDs, reviewed primary/composite keys, 20 cascading FKs, unique email, schema/migration equivalence checks |
 | Multi-table writes | Related changes could be handled independently | Transactions for create/edit/delete/import/relationship operations, rollback tests, consistent Unicode derivation and local helpers |
 | Search | Large duplicated movie-search condition branches | Shared parameterized AND/EXISTS movie search; cast plus director, partial/stage/full names, optional credit/title filters, shareable URLs and pagination |
 | Layout | Separate page styles and inconsistent controls | Shared navigation, page headings, notices, forms and table rendering; responsive layout; admin controls omitted for members |
@@ -27,3 +27,8 @@ git diff ccee862 HEAD -- database.php security.php catalog.php movie_search.php 
 ```
 
 Old commits may still contain sensitive historical material. The delivered source/package contains schema-only SQL, not those historical database dumps.
+
+
+## Online catalog assistant — December 1, 2026
+
+Discover adds reviewed Wikidata/MusicBrainz lookup without API credentials. Members search/preview; administrators import source-backed records and optional credits. Persistent source IDs, transactional writes, conservative matching, source links, an additive schema migration and provider limits are documented in [online-catalog.md](online-catalog.md). The global GET search now applies its entered query to people and songs, and song details display stored contributor credits. [Verification](online-catalog-results.json) records regression, live-provider and preservation results.

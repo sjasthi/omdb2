@@ -42,4 +42,4 @@ Read-only checks without starting servers:
 
 ## Ready means
 
-Database and Apache respond; the schema has 17 cascading keys and a unique email index; both roles exist; the prepared search returns one movie; the login form includes its token. The full security/CRUD suite gives the deeper behavior evidence. A startup check does not replace a regression run.
+Database and Apache respond; the schema has 20 cascading keys and a unique email index; both roles exist; the prepared search returns one movie; the login form includes its token. The full security/CRUD suite gives the deeper behavior evidence. A startup check does not replace a regression run.

@@ -4,7 +4,7 @@ These limits describe the delivered system and its tested scope.
 
 | Area | Current behavior / limitation |
 |---|---|
-| Catalog content | Fresh setup is empty. Optional CSV examples are fictional. There is no automatic download from IMDb, OMDb, or another movie provider. Credits must be entered before relationship searches can return them. |
+| Catalog content | Fresh setup is empty. Optional CSV examples are fictional. Discover offers reviewed metadata lookup from Wikidata/MusicBrainz. Administrators explicitly import source records and optional credits. There is no background synchronization or guarantee of complete provider coverage. Credits must exist locally before relationship searches can return them. |
 | Search | Combined movie search supports cast/director and the documented optional credit filters with 50 results per page. The main-box phrase parser handles supported cast/director phrases; it is not a general natural-language query engine. Legacy People/Song search remains separate. |
 | Field limits | Movie titles: 180 characters; years: 1901 through the lesser of 2155 and current year + 10. Stage names: 30 characters; first/middle/last names: 20 each. Song title/theme: 20; lyrics: 500. See the schema dictionary for child limits. |
 | CSV imports | No header, UTF-8, at most 10,000 records and 5 MB. PHP/server upload limits may be lower. An invalid record rolls back the batch. Movie title/year duplicates are skipped; repeated people/song imports intentionally add rows. CSV does not import accounts or relationships. |
